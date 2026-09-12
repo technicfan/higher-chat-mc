@@ -1,7 +1,7 @@
 package com.mdlc.higherchat.mixin;
 
 import com.mdlc.higherchat.SharedStorage;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -35,7 +35,7 @@ public abstract class HudMixin {
     /**
      * Tests if a heart is higher than what we had seen until now.
      */
-    @Redirect(method = "extractHeart", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+    @Redirect(method = "extractHeart", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private void onRenderHeart(GuiGraphicsExtractor graphics, RenderPipeline renderPipeline, Identifier icons, int x, int y, int width, int height) {
         SharedStorage.declareIconAt(x, y);
         graphics.blitSprite(renderPipeline, icons, x, y, width, height);
@@ -44,7 +44,7 @@ public abstract class HudMixin {
     /**
      * Tests if an armor piece is higher than what we had seen until now.
      */
-    @Redirect(method = "extractArmor", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+    @Redirect(method = "extractArmor", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private static void onRenderArmorPiece(GuiGraphicsExtractor graphics, RenderPipeline renderPipeline, Identifier icons, int x, int y, int width, int height) {
         SharedStorage.declareIconAt(x, y);
         graphics.blitSprite(renderPipeline, icons, x, y, width, height);
@@ -53,7 +53,7 @@ public abstract class HudMixin {
     /**
      * Tests if a food icon is higher than what we had seen until now.
      */
-    @Redirect(method = "extractFood", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+    @Redirect(method = "extractFood", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private void onRenderFoodIcon(GuiGraphicsExtractor graphics, RenderPipeline renderPipeline, Identifier icons, int x, int y, int width, int height) {
         SharedStorage.declareIconAt(x, y);
         graphics.blitSprite(renderPipeline, icons, x, y, width, height);
@@ -62,7 +62,7 @@ public abstract class HudMixin {
     /**
      * Tests if a vehicle heart is higher than what we had seen until now.
      */
-    @Redirect(method = "extractVehicleHealth", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+    @Redirect(method = "extractVehicleHealth", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private void onRenderVehicleHeart(GuiGraphicsExtractor graphics, RenderPipeline renderPipeline, Identifier icons, int x, int y, int width, int height) {
         SharedStorage.declareIconAt(x, y);
         graphics.blitSprite(renderPipeline, icons, x, y, width, height);
